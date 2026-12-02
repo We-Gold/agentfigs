@@ -1,6 +1,6 @@
 # agentfigs
 
-Figures for your project, made by your coding agent, exported for slides and papers.
+Make figures for your project with an AI agent. This is not meant to enable low-quality AI slop, but to systematize creating an envisioned design using AI.
 
 ## 1. Set up
 
