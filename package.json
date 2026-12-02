@@ -1,0 +1,12 @@
+{
+  "name": "agentfigs-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "sync:readme": "node -e \"for (const d of ['agentfigs','create-agentfigs']) require('fs').copyFileSync('README.md', 'packages/' + d + '/README.md')\"",
+    "pack:local": "npm run sync:readme && npm pack --workspace agentfigs --pack-destination dist"
+  }
+}

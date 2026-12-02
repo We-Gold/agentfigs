@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<link rel="stylesheet" href="../../theme.css">
+<style>
+  /* Use theme tokens (var(--fig-*)) rather than hard-coded colors and fonts. */
+  .placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    min-height: 240px;
+    border: 2px dashed var(--fig-border);
+    border-radius: var(--fig-radius);
+    color: var(--fig-muted);
+  }
+</style>
+</head>
+<body>
+<main data-figure {{size}}>
+  <div class="placeholder">{{title}}</div>
+</main>
+</body>
+</html>

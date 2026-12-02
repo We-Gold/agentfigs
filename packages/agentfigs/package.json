@@ -1,0 +1,32 @@
+{
+  "name": "agentfigs",
+  "version": "0.1.0",
+  "description": "A figures workspace for coding agents: HTML figures, a local dashboard, and PNG/JPEG/PDF/SVG/HTML export.",
+  "type": "module",
+  "bin": {
+    "agentfigs": "bin/agentfigs.js"
+  },
+  "exports": {
+    "./core": "./core/index.js",
+    "./init": "./init.js",
+    "./parts/*": "./parts/*/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "core",
+    "parts",
+    "scaffold",
+    "init.js",
+    "schema.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "^1.65.0"
+  },
+  "keywords": ["figures", "diagrams", "agents", "export", "pdf", "png", "svg"],
+  "license": "MIT"
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agentfigs workspace config (figures.config.json)",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "export": {
+      "type": "object",
+      "description": "Defaults for npm run export; a figure's registry entry can override them under \"export\".",
+      "properties": {
+        "formats": { "$ref": "#/$defs/formats" },
+        "pngScale": { "type": "number", "exclusiveMinimum": 0, "description": "Multiplier from CSS pixels to output pixels for PNG and JPEG." },
+        "jpegQuality": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "transparent": { "type": "boolean", "description": "Drop the background in PNG exports." },
+        "outDir": { "type": "string", "description": "Folder for exports, relative to the workspace." }
+      },
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": { "scale": { "type": "number", "exclusiveMinimum": 0 } },
+      "additionalProperties": false
+    },
+    "new": {
+      "type": "object",
+      "properties": { "size": { "type": "string", "description": "Size preset used by npm run new when --size isn't given." } },
+      "additionalProperties": false
+    },
+    "sizes": {
+      "type": "object",
+      "description": "Size presets a figure can name with data-size.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["width"],
+        "properties": {
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "height": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Omit or null to fit content." },
+          "fontScale": { "type": "number", "exclusiveMinimum": 0, "description": "Multiplies --fig-font-size for figures using this preset." }
+        },
+        "additionalProperties": false
+      }
+    },
+    "theme": { "type": "string", "description": "Theme stylesheet, relative to the workspace." },
+    "figures": {
+      "type": "object",
+      "description": "Registry: one entry per folder in src/, in display order.",
+      "propertyNames": { "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "collection": { "type": "string" },
+          "status": { "enum": ["draft", "final"] },
+          "export": {
+            "type": "object",
+            "properties": {
+              "formats": { "$ref": "#/$defs/formats" },
+              "pngScale": { "type": "number", "exclusiveMinimum": 0 },
+              "jpegQuality": { "type": "integer", "minimum": 1, "maximum": 100 },
+              "transparent": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "ejected": {
+      "type": "object",
+      "description": "Parts running from system/<part>, with the agentfigs version they were ejected from or last merged with.",
+      "propertyNames": { "enum": ["server", "exporter", "dashboard", "cli", "template"] },
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "formats": {
+      "type": "array",
+      "items": { "enum": ["png", "jpeg", "pdf", "svg", "html"] },
+      "uniqueItems": true
+    }
+  }
+}
