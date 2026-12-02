@@ -65,3 +65,8 @@ dashboard.
 ```
 npm run upgrade
 ```
+
+## Additional Features
+
+- The `agentfigs` library is used by default for the dashboard and server and such, but you can also use `eject` to copy a part into your repo so you can customize it. 
+- You can fully customize the theme and styles, and if you want to customize things further or add your own design library, just talk to your agent!
