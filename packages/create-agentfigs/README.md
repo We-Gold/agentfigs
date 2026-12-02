@@ -1,10 +1,10 @@
 # agentfigs
 
-Figures for your project, made by your coding agent, exported for slides and papers.
+Make figures for your project with an AI agent. This is not meant to enable low-quality AI slop, but to systematize creating an envisioned design using AI.
 
 ## 1. Set up
 
-Requires Node.js 20 or later. From your project's root folder:
+Requires Node.js 22 or later. From your project's root folder:
 
 ```
 npm create agentfigs

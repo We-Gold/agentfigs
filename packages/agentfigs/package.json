@@ -2,6 +2,14 @@
   "name": "agentfigs",
   "version": "0.1.0",
   "description": "A figures workspace for coding agents: HTML figures, a local dashboard, and PNG/JPEG/PDF/SVG/HTML export.",
+  "author": "Weaver Goldman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/We-Gold/agentfigs.git",
+    "directory": "packages/agentfigs"
+  },
+  "homepage": "https://github.com/We-Gold/agentfigs#readme",
+  "bugs": "https://github.com/We-Gold/agentfigs/issues",
   "type": "module",
   "bin": {
     "agentfigs": "bin/agentfigs.js"
@@ -19,14 +27,23 @@
     "scaffold",
     "init.js",
     "schema.json",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "playwright": "^1.65.0"
   },
-  "keywords": ["figures", "diagrams", "agents", "export", "pdf", "png", "svg"],
+  "keywords": [
+    "figures",
+    "diagrams",
+    "agents",
+    "export",
+    "pdf",
+    "png",
+    "svg"
+  ],
   "license": "MIT"
 }

@@ -2,13 +2,25 @@
   "name": "create-agentfigs",
   "version": "0.1.0",
   "description": "Create a figures workspace for coding agents: npm create agentfigs",
+  "author": "Weaver Goldman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/We-Gold/agentfigs.git",
+    "directory": "packages/create-agentfigs"
+  },
+  "homepage": "https://github.com/We-Gold/agentfigs#readme",
+  "bugs": "https://github.com/We-Gold/agentfigs/issues",
   "type": "module",
   "bin": {
     "create-agentfigs": "index.js"
   },
-  "files": ["index.js", "README.md"],
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "agentfigs": "^0.1.0"

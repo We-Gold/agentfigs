@@ -6,7 +6,9 @@
     "packages/*"
   ],
   "scripts": {
-    "sync:readme": "node -e \"for (const d of ['agentfigs','create-agentfigs']) require('fs').copyFileSync('README.md', 'packages/' + d + '/README.md')\"",
-    "pack:local": "npm run sync:readme && npm pack --workspace agentfigs --pack-destination dist"
+    "test": "node scripts/smoke-test.js",
+    "sync:files": "node scripts/sync-files.js",
+    "pack:local": "npm run sync:files && mkdir -p dist && npm pack --workspaces --pack-destination dist",
+    "version:set": "node scripts/set-version.js"
   }
 }
